@@ -7,10 +7,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working in this
 A personal "second brain": one Obsidian vault made of three git repos. It is a notes vault, not a software project.
 
 ```
-second-brain/          # root repo (personal, local for now): vault config, docs, tools
+second-brain/          # root repo (personal, local for now): vault config, docs
 ├── .obsidian/         # vault config, tracked here
 ├── docs/              # design docs and plans for the vault itself
-├── tools/             # one-off tooling (journal migration)
 ├── mike-notes/        # nested repo, github.com:mkgilbert/notes.git, personal knowledge
 └── zoox-notebook/     # nested repo, git.zooxlabs.com:mgilbert/notes.git, all Zoox work
 ```
