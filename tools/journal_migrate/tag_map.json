@@ -1,0 +1,22 @@
+{
+  "cache": "cache",
+  "dep": "cache",
+  "deb": "cache",
+  "int": "interrupt",
+  "pe": "pe",
+  "pe2": "pe",
+  "bmi": "bmi",
+  "zmnt": "zmnt",
+  "lo": "liftoff",
+  "qb3": "quobyte3-upgrade",
+  "oc": "oncall",
+  "qbclient-salt": "quobyte-client-salt",
+  "qbc-salt": "quobyte-client-salt",
+  "qblient-salt": "quobyte-client-salt",
+  "qbs": "quobyte-salt",
+  "salt": "salt",
+  "tcs03": "tcs03",
+  "zest": "zest",
+  "qbs3-test": "qbs3-test",
+  "hack": "hackathon"
+}

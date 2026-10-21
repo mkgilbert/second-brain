@@ -191,7 +191,17 @@ def _repeated(text: str, pattern: re.Pattern, year: int, name: object) -> list[s
             for d, n in sorted(seen.items()) if n > 1]
 
 
-def _load(src: Path, tag_map: dict[str, str]) -> tuple[Entries, list[str]]:
+def _read(path: Path, src: Path, fixes: dict[str, dict[str, str]], report: list[str]) -> str:
+    rel = str(path.relative_to(src))
+    lines = path.read_text().splitlines()
+    for old, new in fixes.get(rel, {}).items():
+        lines = [new if line == old else line for line in lines]
+        report.append(f"- `{rel}`: heading `{old}` changed to `{new}`")
+    return "\n".join(lines) + "\n"
+
+
+def _load(src: Path, tag_map: dict[str, str], fixes: dict[str, dict[str, str]] | None = None) -> tuple[Entries, list[str]]:
+    fixes = fixes or {}
     report: list[str] = []
     daily: Entries = {}
     monthly: Entries = {}
@@ -205,7 +215,7 @@ def _load(src: Path, tag_map: dict[str, str]) -> tuple[Entries, list[str]]:
                 report.append(f"- skipped empty: `{rel}`")
             daily.update(parsed)
         elif path.stem in MONTH_NAMES and path.parent != src:
-            text = path.read_text()
+            text = _read(path, src, fixes, report)
             year = int(path.parent.name)
             orphans: list[str] = []
             parsed = parse_md(text, year, MONTH_NAMES[path.stem], orphans)
@@ -222,9 +232,10 @@ def _load(src: Path, tag_map: dict[str, str]) -> tuple[Entries, list[str]]:
         else:
             report.append(f"- not a journal file, handled separately: `{rel}`")
     for path in sorted(src.glob("[0-9][0-9][0-9][0-9].org")):
-        org.update(parse_org(path.read_text(), int(path.stem), tag_map))
-        report += _repeated(path.read_text(), ORG_DAY, int(path.stem), path.name)
-        unknown = sorted(set(find_org_tags(path.read_text())) - set(tag_map))
+        text = _read(path, src, fixes, report)
+        org.update(parse_org(text, int(path.stem), tag_map))
+        report += _repeated(text, ORG_DAY, int(path.stem), path.name)
+        unknown = sorted(set(find_org_tags(text)) - set(tag_map))
         if unknown:
             report.append(f"- `{path.name}`: tags left verbatim: {unknown}")
     primary, from_monthly = merge(daily, monthly, "From monthly journal")
@@ -252,7 +263,8 @@ def cmd_tags(args: argparse.Namespace) -> int:
 
 def cmd_run(args: argparse.Namespace) -> int:
     tag_map = json.loads(Path(args.tag_map).read_text())
-    entries, report = _load(Path(args.src), tag_map)
+    fixes = json.loads(Path(args.heading_fixes).read_text()) if args.heading_fixes else {}
+    entries, report = _load(Path(args.src), tag_map, fixes)
     dest = Path(args.dest)
     existing = [p for p in (day_path(dest, d) for d in entries) if p.exists()]
     if existing:
@@ -277,6 +289,7 @@ def main() -> int:
     run = sub.add_parser("run")
     for flag in ("--src", "--dest", "--tag-map", "--report"):
         run.add_argument(flag, required=True)
+    run.add_argument("--heading-fixes")
     run.set_defaults(func=cmd_run)
     args = parser.parse_args()
     return args.func(args)

@@ -155,3 +155,11 @@ def test_load_reports_repeated_day_heading(tmp_path):
     entries, report = _load(tmp_path, {})
     assert entries[date(2023, 3, 4)] == ["- a", "- b"]
     assert any("2023-03-04" in line and "more than once" in line for line in report)
+
+
+def test_load_applies_heading_fixes(tmp_path):
+    from migrate import _load
+    (tmp_path / "2023.org").write_text("* March\n** Sat 3/4\n*** a\n** Sun 3/4\n*** b\n")
+    entries, report = _load(tmp_path, {}, {"2023.org": {"** Sun 3/4": "** Sun 3/5"}})
+    assert entries[date(2023, 3, 4)] == ["- a"] and entries[date(2023, 3, 5)] == ["- b"]
+    assert any("Sun 3/5" in line for line in report)
