@@ -1,0 +1,5 @@
+{
+  "folder": "zoox-notebook/journal",
+  "format": "YYYY/MM-MMMM/YYYY-MM-DD",
+  "template": "zoox-notebook/templates/daily"
+}
