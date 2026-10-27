@@ -10,6 +10,7 @@ A personal "second brain": one Obsidian vault made of three git repos. It is a n
 second-brain/          # root repo (personal, local for now): vault config, docs
 ├── .obsidian/         # vault config, tracked here
 ├── docs/              # design docs and plans for the vault itself
+├── import/            # quick notes from the Hyper+J box, gitignored, waiting to be filed
 ├── mike-notes/        # nested repo, github.com:mkgilbert/notes.git, personal knowledge
 └── zoox-notebook/     # nested repo, git.zooxlabs.com:mgilbert/notes.git, all Zoox work
 ```
@@ -38,3 +39,9 @@ Each nested repo has its own `CLAUDE.md`. When working inside one, follow it, in
 ## Daily notes
 
 Daily notes live at `zoox-notebook/journal/YYYY/MM-MMMM/YYYY-MM-DD.md`, created from `zoox-notebook/templates/daily.md` (see `.obsidian/daily-notes.json`). Mike writes them by hand. Do not write into them unless asked.
+
+## Quick notes (import/)
+
+Mike captures rough notes with the Hyper+J Hammerspoon box (`env_setup/macos/hammerspoon/quicknote.lua`). Each lands in `import/YYYY-MM-DD HHMM.md`. `import/` is gitignored so Zoox content never enters the root repo.
+
+`/import-notes` (`.claude/commands/import-notes.md`) files them into `zoox-notebook` or `mike-notes`. It always shows a plan and waits for Mike's approval before writing anything.
