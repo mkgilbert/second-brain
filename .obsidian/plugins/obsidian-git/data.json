@@ -1,0 +1,10 @@
+{
+  "basePath": "zoox-notebook",
+  "autoSaveInterval": 5,
+  "autoPullInterval": 10,
+  "autoPullOnBoot": true,
+  "syncMethod": "rebase",
+  "pullBeforePush": true,
+  "autoCommitMessage": "obsidian: {{date}}",
+  "commitMessage": "obsidian: {{date}}"
+}

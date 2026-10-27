@@ -1,6 +1,7 @@
 [
-  "terminal",
-  "obsidian-tasks-plugin",
   "dataview",
-  "templater-obsidian"
+  "obsidian-git",
+  "obsidian-tasks-plugin",
+  "templater-obsidian",
+  "terminal"
 ]
