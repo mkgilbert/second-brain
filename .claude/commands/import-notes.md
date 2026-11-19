@@ -1,5 +1,6 @@
 ---
 description: File quick notes from import/ into zoox-notebook or mike-notes, after Mike approves a plan
+model: sonnet
 ---
 
 File the quick notes waiting in `import/` (at the vault root) into the right place. Mike captures these in a hurry with the Hyper+J box, so they are rough: short lines, fragments, no titles.
