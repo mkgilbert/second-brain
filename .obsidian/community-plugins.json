@@ -3,5 +3,6 @@
   "obsidian-git",
   "obsidian-tasks-plugin",
   "templater-obsidian",
-  "terminal"
+  "terminal",
+  "local-html-view"
 ]
