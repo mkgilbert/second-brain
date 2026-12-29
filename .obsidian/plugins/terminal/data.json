@@ -3,9 +3,13 @@
   "addToContextMenu": true,
   "createInstanceNearExistingOnes": true,
   "errorNoticeTimeout": 0,
+  "experiments": {},
   "exposeInternalModules": true,
   "focusOnNewInstance": true,
   "hideStatusBar": "focused",
+  "showTerminalTabPrefix": false,
+  "tabStatus": "animated",
+  "showProgramIcon": true,
   "interceptKeysWhenFocused": true,
   "interceptLogging": true,
   "keymappings": [
@@ -128,15 +132,39 @@
       "meta": false,
       "platform": "darwin",
       "shift": false
+    },
+    {
+      "action": "sendToObsidian",
+      "actionArg": null,
+      "alt": false,
+      "ctrl": true,
+      "key": "p",
+      "meta": false,
+      "platform": "win32",
+      "shift": false
+    },
+    {
+      "action": "sendToObsidian",
+      "actionArg": null,
+      "alt": false,
+      "ctrl": false,
+      "key": "p",
+      "meta": true,
+      "platform": "darwin",
+      "shift": false
     }
   ],
   "language": "",
   "macOSOptionKeyPassthrough": true,
+  "rightClickAction": "copyPaste",
   "newInstanceBehavior": "newHorizontalSplit",
   "noticeTimeout": 5,
   "openChangelogOnUpdate": true,
   "pinNewInstance": true,
   "preferredRenderer": "webgl",
+  "prewarmConPty": true,
+  "windowsTerminalConsoleHost": true,
+  "pythonExecutable": "",
   "profiles": {
     "darwinExternalDefault": {
       "args": [
@@ -184,7 +212,7 @@
         "documentOverride": null
       },
       "type": "integrated",
-      "useWin32Conhost": true
+      "win32Backend": "conpty"
     },
     "developerConsole": {
       "followTheme": true,
@@ -243,7 +271,7 @@
         "documentOverride": null
       },
       "type": "integrated",
-      "useWin32Conhost": true
+      "win32Backend": "conpty"
     },
     "win32ExternalDefault": {
       "args": [],
@@ -275,7 +303,7 @@
       "platforms": {
         "win32": true
       },
-      "pythonExecutable": "python3",
+      "pythonExecutable": "",
       "restoreHistory": false,
       "rightClickAction": "copyPaste",
       "successExitCodes": [
@@ -287,11 +315,12 @@
         "documentOverride": null
       },
       "type": "integrated",
-      "useWin32Conhost": true
+      "win32Backend": "conpty"
     }
   },
   "defaultProfile": null,
   "terminalOptions": {
     "documentOverride": null
-  }
+  },
+  "keymappingDefaultsVersion": 1
 }
